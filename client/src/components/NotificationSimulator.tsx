@@ -42,18 +42,18 @@ export const NotificationSimulator: React.FC<NotificationSimulatorProps> = ({
   const latestEmail = emailLogs[0];
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300">
+    <div className="space-y-5">
       {/* Banner */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 bg-slate-900/90 rounded-3xl border border-slate-800 shadow-xl backdrop-blur-md">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider bg-sky-500/20 text-sky-300 rounded-full border border-sky-500/30">
-              Notification Engine
+            <span className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-700 rounded-md">
+              Alerts Telemetry
             </span>
             <span className="text-xs text-slate-400">Telegram Bot & Email Dispatcher</span>
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">Automated Resident Alerts</h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <h2 className="text-xl font-semibold text-slate-900 tracking-tight">Automated Resident Alerts</h2>
+          <p className="text-xs text-slate-500 mt-0.5">
             Real-time inspection of resident pickup notifications, Telegram bot dispatches, and email alerts.
           </p>
         </div>
@@ -61,7 +61,7 @@ export const NotificationSimulator: React.FC<NotificationSimulatorProps> = ({
         <button
           onClick={fetchLogs}
           disabled={loading}
-          className="flex items-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs rounded-xl border border-slate-700 transition"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium text-xs rounded-lg border border-slate-200 transition"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>Refresh Feed</span>
@@ -69,54 +69,54 @@ export const NotificationSimulator: React.FC<NotificationSimulatorProps> = ({
       </div>
 
       {/* Simulator Previews (Telegram Smartphone View & Email View) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Phone Preview: Telegram Bot Message */}
-        <div className="p-6 bg-slate-900/80 rounded-3xl border border-slate-800 shadow-xl space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
-              <Smartphone className="w-5 h-5 text-sky-400" />
-              <h3 className="text-base font-bold text-white">Telegram Bot Smartphone View</h3>
+              <Smartphone className="w-4 h-4 text-slate-600" />
+              <h3 className="text-sm font-semibold text-slate-900">Telegram Bot Smartphone View</h3>
             </div>
-            <span className="text-xs text-sky-400 font-semibold flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
+            <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
               @UniHostelParcelBot
             </span>
           </div>
 
           {/* Smartphone Shell */}
-          <div className="max-w-xs mx-auto bg-slate-950 border-4 border-slate-800 rounded-[36px] p-3 shadow-2xl relative overflow-hidden">
+          <div className="max-w-xs mx-auto bg-slate-50 border border-slate-200 rounded-[32px] p-3 shadow-sm relative overflow-hidden">
             {/* Phone Speaker Notch */}
-            <div className="w-20 h-4 bg-slate-800 mx-auto rounded-full mb-3" />
+            <div className="w-16 h-3 bg-slate-200 mx-auto rounded-full mb-3" />
 
             {/* Telegram Header */}
-            <div className="bg-sky-600/90 text-white p-2.5 rounded-2xl flex items-center justify-between mb-3 text-xs">
+            <div className="bg-slate-900 text-white p-2.5 rounded-xl flex items-center justify-between mb-3 text-xs">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center font-bold">🤖</div>
+                <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center font-bold text-[10px]">🤖</div>
                 <div>
-                  <div className="font-bold leading-tight">Hostel Parcel Bot</div>
-                  <div className="text-[10px] text-sky-100">bot service</div>
+                  <div className="font-semibold leading-tight text-xs">Hostel Parcel Bot</div>
+                  <div className="text-[10px] text-slate-300">automated service</div>
                 </div>
               </div>
-              <span className="text-[10px] text-sky-200">Official</span>
+              <span className="text-[10px] text-slate-300">Official</span>
             </div>
 
             {/* Message Bubble */}
             {latestTelegram ? (
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2 text-xs text-slate-200 shadow-md">
-                <div className="flex items-center justify-between text-[10px] text-sky-400 font-bold border-b border-slate-800 pb-1.5">
+              <div className="bg-white border border-slate-200/90 rounded-xl p-3 space-y-2 text-xs text-slate-800 shadow-xs">
+                <div className="flex items-center justify-between text-[10px] text-slate-500 font-semibold border-b border-slate-100 pb-1.5">
                   <span>{latestTelegram.title}</span>
                   <span>{new Date(latestTelegram.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                 </div>
                 <div 
-                  className="space-y-1.5 text-[11px] leading-relaxed"
+                  className="space-y-1 text-[11px] leading-relaxed text-slate-700"
                   dangerouslySetInnerHTML={{ __html: latestTelegram.message.replace(/\n/g, '<br/>') }}
                 />
-                <div className="pt-2 border-t border-slate-800 flex justify-end text-[10px] text-slate-400">
+                <div className="pt-2 border-t border-slate-100 flex justify-end text-[10px] text-slate-400">
                   <span>To: {latestTelegram.recipient}</span>
                 </div>
               </div>
             ) : (
-              <div className="py-12 text-center text-xs text-slate-500">
+              <div className="py-12 text-center text-xs text-slate-400">
                 Perform an intake check-in to trigger a live Telegram Bot notification!
               </div>
             )}
@@ -124,43 +124,43 @@ export const NotificationSimulator: React.FC<NotificationSimulatorProps> = ({
         </div>
 
         {/* Email Client Preview */}
-        <div className="p-6 bg-slate-900/80 rounded-3xl border border-slate-800 shadow-xl space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
-              <Mail className="w-5 h-5 text-indigo-400" />
-              <h3 className="text-base font-bold text-white">Student Email Inbox Preview</h3>
+              <Mail className="w-4 h-4 text-slate-600" />
+              <h3 className="text-sm font-semibold text-slate-900">Student Email Inbox Preview</h3>
             </div>
-            <span className="text-xs text-indigo-400 font-semibold">SMTP / Transactional Dispatch</span>
+            <span className="text-xs text-slate-400 font-medium">Transactional Dispatch</span>
           </div>
 
           {latestEmail ? (
-            <div className="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
-              <div className="space-y-1 border-b border-slate-800 pb-3 text-slate-400">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-xs">
+              <div className="space-y-1 border-b border-slate-200/80 pb-2.5 text-slate-600">
                 <div className="flex justify-between">
-                  <span>From:</span>
-                  <span className="text-slate-200">parcel-desk@university.edu</span>
+                  <span className="text-slate-400">From:</span>
+                  <span className="text-slate-800 font-medium">parcel-desk@university.edu</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>To:</span>
-                  <span className="text-indigo-300 font-medium">{latestEmail.recipient}</span>
+                  <span className="text-slate-400">To:</span>
+                  <span className="text-slate-800 font-medium">{latestEmail.recipient}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Subject:</span>
-                  <span className="text-white font-bold">{latestEmail.title}</span>
+                  <span className="text-slate-400">Subject:</span>
+                  <span className="text-slate-900 font-semibold">{latestEmail.title}</span>
                 </div>
               </div>
 
-              <div className="p-4 bg-slate-900 rounded-xl border border-slate-800 whitespace-pre-line text-slate-300 font-mono text-[11px] leading-relaxed">
+              <div className="p-3.5 bg-white rounded-lg border border-slate-200 whitespace-pre-line text-slate-700 font-mono text-[11px] leading-relaxed">
                 {latestEmail.message}
               </div>
 
-              <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-                <span>Dispatch Status: <strong className="text-emerald-400">Delivered (200 OK)</strong></span>
+              <div className="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">
+                <span>Dispatch Status: <strong className="text-emerald-600 font-medium">Delivered (200 OK)</strong></span>
                 <span>{new Date(latestEmail.created_at).toLocaleString()}</span>
               </div>
             </div>
           ) : (
-            <div className="py-20 text-center text-xs text-slate-500">
+            <div className="py-20 text-center text-xs text-slate-400">
               No email dispatches yet. Complete an intake to generate emails!
             </div>
           )}
@@ -168,11 +168,11 @@ export const NotificationSimulator: React.FC<NotificationSimulatorProps> = ({
       </div>
 
       {/* Dispatches Audit Log */}
-      <div className="bg-slate-900/90 rounded-3xl border border-slate-800 shadow-2xl overflow-hidden backdrop-blur-md">
-        <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <Bell className="w-4 h-4 text-indigo-400" />
-            Live Notification Dispatch Audit Ledger
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div className="p-4 border-b border-slate-100 flex items-center justify-between">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+            <Bell className="w-3.5 h-3.5 text-slate-500" />
+            Notification Dispatch Audit Ledger
           </h3>
           <span className="text-xs text-slate-400">{logs.length} events logged</span>
         </div>
@@ -180,32 +180,26 @@ export const NotificationSimulator: React.FC<NotificationSimulatorProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-950/60 text-slate-400 font-semibold uppercase tracking-wider">
-                <th className="py-3 px-4">Channel</th>
-                <th className="py-3 px-4">Recipient</th>
-                <th className="py-3 px-4">Subject / Title</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4 text-right">Timestamp</th>
+              <tr className="border-b border-slate-100 bg-slate-50/75 text-slate-500 font-medium uppercase tracking-wider text-[11px]">
+                <th className="py-2.5 px-4">Channel</th>
+                <th className="py-2.5 px-4">Recipient</th>
+                <th className="py-2.5 px-4">Subject / Title</th>
+                <th className="py-2.5 px-4">Status</th>
+                <th className="py-2.5 px-4 text-right">Timestamp</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/80 text-slate-200">
+            <tbody className="divide-y divide-slate-100 text-slate-700">
               {logs.map((log) => (
-                <tr key={log.id} className="hover:bg-slate-800/40 transition">
+                <tr key={log.id} className="hover:bg-slate-50/80 transition">
                   <td className="py-3 px-4">
-                    {log.channel === 'telegram' ? (
-                      <span className="inline-flex items-center gap-1 font-bold text-sky-400 bg-sky-950/60 border border-sky-500/30 px-2 py-0.5 rounded-lg text-[11px]">
-                        Telegram
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 font-bold text-indigo-400 bg-indigo-950/60 border border-indigo-500/30 px-2 py-0.5 rounded-lg text-[11px]">
-                        Email
-                      </span>
-                    )}
+                    <span className="inline-flex items-center gap-1 font-medium bg-slate-100 text-slate-700 border border-slate-200 px-2 py-0.5 rounded text-[10px]">
+                      {log.channel === 'telegram' ? 'Telegram' : 'Email'}
+                    </span>
                   </td>
-                  <td className="py-3 px-4 font-medium text-slate-300">{log.recipient}</td>
-                  <td className="py-3 px-4 font-semibold text-white">{log.title}</td>
+                  <td className="py-3 px-4 font-medium text-slate-800">{log.recipient}</td>
+                  <td className="py-3 px-4 text-slate-900 font-medium">{log.title}</td>
                   <td className="py-3 px-4">
-                    <span className="px-2 py-0.5 rounded-full font-bold text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded-full font-medium text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200">
                       Delivered
                     </span>
                   </td>

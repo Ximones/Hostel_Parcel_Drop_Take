@@ -17,11 +17,58 @@ export function App() {
   const [activeTab, setActiveTab] = useState<string>('intake');
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [refreshKey, setRefreshKey] = useState<number>(0);
+  const [isTouchMode, setIsTouchMode] = useState<boolean>(() => {
+    return localStorage.getItem('hostel_touch_mode') === 'true';
+  });
 
   // Modals state
   const [isFastHandoverOpen, setIsFastHandoverOpen] = useState(false);
   const [selectedParcelForHandover, setSelectedParcelForHandover] = useState<Parcel | null>(null);
   const [activePassToken, setActivePassToken] = useState<string | null>(null);
+
+  // Toggle touch mode & save preference
+  const toggleTouchMode = () => {
+    setIsTouchMode((prev) => {
+      const next = !prev;
+      localStorage.setItem('hostel_touch_mode', String(next));
+      return next;
+    });
+  };
+
+  // Keyboard Shortcuts (F1 = Barcode Scan/Intake, F2 = Handover, Esc = Close)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // F1: Jump to Intake / Focus Barcode
+      if (e.key === 'F1') {
+        e.preventDefault();
+        setActiveTab('intake');
+        const barcodeInput = document.querySelector<HTMLInputElement>('[data-barcode-input="true"]');
+        if (barcodeInput) {
+          barcodeInput.focus();
+          barcodeInput.select();
+        }
+      }
+      // F2: Fast Handover PIN Modal
+      else if (e.key === 'F2') {
+        e.preventDefault();
+        setSelectedParcelForHandover(null);
+        setIsFastHandoverOpen((prev) => !prev);
+      }
+      // Escape: Close open modals
+      else if (e.key === 'Escape') {
+        if (isFastHandoverOpen) {
+          setIsFastHandoverOpen(false);
+          setSelectedParcelForHandover(null);
+        }
+        if (activePassToken) {
+          setActivePassToken(null);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isFastHandoverOpen, activePassToken]);
 
   // Check URL pathname or hash for direct resident pass access (e.g. /pass/:token or #/pass/:token)
   useEffect(() => {
@@ -77,7 +124,9 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+    <div className={`min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col font-sans selection:bg-slate-900 selection:text-white transition-all ${
+      isTouchMode ? 'touch-counter-mode text-base' : 'text-sm'
+    }`}>
       {/* Header Navigation */}
       <Navbar
         activeTab={activeTab}
@@ -88,10 +137,12 @@ export function App() {
         }}
         pendingCount={stats?.pendingCount || 0}
         overdueCount={stats?.overdueCount || 0}
+        isTouchMode={isTouchMode}
+        onToggleTouchMode={toggleTouchMode}
       />
 
       {/* Main Content View */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* Top Summary Metric Cards */}
         <StatsCards
           stats={stats}
@@ -110,7 +161,7 @@ export function App() {
         )}
 
         {activeTab === 'handover' && (
-          <div className="py-6">
+          <div className="py-2">
             <HandoverModal
               isOpen={true}
               onClose={() => setActiveTab('inventory')}
@@ -163,7 +214,7 @@ export function App() {
       />
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 py-4 bg-slate-950/60 text-center text-xs text-slate-500">
+      <footer className="border-t border-slate-200/80 py-4 bg-white/70 text-center text-xs text-slate-500">
         <p>Hostel Parcel Management System (Smart Drop & Collect) • Counter Desk Operations System</p>
       </footer>
     </div>

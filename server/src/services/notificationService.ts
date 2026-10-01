@@ -29,7 +29,7 @@ export class NotificationService {
    */
   static async dispatchNotification(payload: NotificationPayload): Promise<NotificationResult[]> {
     const results: NotificationResult[] = [];
-    const clientAppUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    const clientAppUrl = process.env.CLIENT_URL || 'http://localhost:3000';
     const pickupUrl = `${clientAppUrl}/pass/${payload.pickupQrToken}`;
 
     const title = payload.isReminder

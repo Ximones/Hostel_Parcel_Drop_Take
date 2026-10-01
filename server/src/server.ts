@@ -22,6 +22,28 @@ app.use(cors({
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
+// Root API Directory
+app.get('/', (_req, res) => {
+  res.json({
+    service: 'Hostel Parcel Management System API',
+    status: 'online',
+    frontend: 'http://localhost:3000',
+    documentation: 'See README.md for complete REST endpoint documentation',
+    endpoints: {
+      health: 'GET /api/health',
+      parcels: 'GET /api/parcels',
+      intake: 'POST /api/parcels/intake',
+      verify: 'POST /api/parcels/verify',
+      handover: 'POST /api/parcels/handover',
+      pickupPass: 'GET /api/parcels/pass/:token',
+      residents: 'GET /api/residents',
+      slots: 'GET /api/slots',
+      notifications: 'GET /api/notifications',
+      stats: 'GET /api/stats'
+    }
+  });
+});
+
 // Health Check
 app.get('/api/health', (_req, res) => {
   res.json({

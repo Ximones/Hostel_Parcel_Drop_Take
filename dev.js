@@ -8,7 +8,7 @@ const __dirname = path.dirname(__filename);
 console.log('=================================================================');
 console.log('🚀 Launching Hostel Parcel Management System (Drop & Collect)');
 console.log('   - Backend API:  http://localhost:3001');
-console.log('   - Frontend App: http://localhost:5173');
+console.log('   - Frontend App: http://localhost:3000');
 console.log('=================================================================\n');
 
 const isWin = process.platform === 'win32';

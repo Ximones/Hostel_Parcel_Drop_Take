@@ -241,7 +241,7 @@ npm run dev
 
 The terminal will launch:
 - 🚀 **Backend API**: [http://localhost:3001](http://localhost:3001)
-- 💻 **Frontend Application**: [http://localhost:5173](http://localhost:5173)
+- 💻 **Frontend Application**: [http://localhost:3000](http://localhost:3000)
 
 ---
 
@@ -359,7 +359,7 @@ The database utilizes SQLite with Write-Ahead Logging (`PRAGMA journal_mode = WA
 - Verify the scanner is recognized by your operating system as an HID Keyboard device.
 
 ### 3. Camera scanner fails to open
-- Ensure your browser has camera access permissions enabled for `http://localhost:5173`.
+- Ensure your browser has camera access permissions enabled for `http://localhost:3000`.
 - If testing on mobile or another local device on the LAN, ensure the connection uses HTTPS or `localhost` to satisfy browser MediaDevices security policies.
 
 ---
